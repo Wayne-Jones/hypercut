@@ -1,0 +1,22 @@
+# Dependencies and build outputs
+node_modules/
+*.local
+.next/
+dist/
+build/
+coverage/
+
+# Git directories (keep .git but ignore its contents)
+.git/
+!.git/config
+!/.git/hooks/apply-patch-bundle.sample
+!/**/.gitignore
+!.gitmodules
+
+# Environment files
+.env*
+.vscode/*
+.idea/
+*.swp
+*.swo
+.DS_Store

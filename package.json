@@ -1,0 +1,31 @@
+{
+  "name": "hypercut",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hypercut - long-form video in, short vertical clips out, computed entirely on one machine",
+  "keywords": [
+    "video",
+    "clipping",
+    "remotion",
+    "llm",
+    "ai"
+  ],
+  "license": "MIT",
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
+    "husky": "^9.1.7",
+    "oxlint": "^0.15.2",
+    "oxfmt": "^0.56.0"
+  },
+  "scripts": {
+    "lint": "oxlint .",
+    "format": "oxfmt .",
+    "commitlint": "npx commitlint --edit",
+    "pre-commit": "oxfmt . && oxlint . && npx commitlint --edit"
+  }
+}
