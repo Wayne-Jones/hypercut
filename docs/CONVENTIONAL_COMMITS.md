@@ -81,14 +81,17 @@ Removed redundant validation steps in verify-change workflow.
 ```
 feat(api): add rate limiting endpoint
 
-BREAKING CHANGE: Existing /api/limit routes are now deprecated and will be removed in v2.0.0
+BREAKING CHANGE:
+Existing /api/limit routes are now deprecated and will be removed in v2.0.0
 ```
+
+**Note:** In commitlint 21.x, breaking changes must be on a new line after the header (not after a colon).
 
 ## Version Bumping Rules
 
 When a PR is merged to `main`, update the version in `package.json`:
 
-- **MAJOR** (`feat!:` or `BREAKING CHANGE:` footer) → Increment major version (e.g., 1.0.0 → 2.0.0)
+- **MAJOR** (`feat!:` or `BREAKING CHANGE:` on new line) → Increment major version (e.g., 1.0.0 → 2.0.0)
 - **MINOR** (`feat:`) → Increment minor version (e.g., 1.0.0 → 1.1.0)
 - **PATCH** (`fix:`, `chore:`, `docs:`) → Increment patch version (e.g., 1.0.0 → 1.0.1)
 
@@ -106,7 +109,7 @@ This repository includes automated commands to help manage changes:
 
 ## Changelog Generation
 
-Commit messages are automatically parsed to generate CHANGELOG.md using `git-cliff`. After each commit, the `post-commit` hook automatically generates an updated changelog.
+Commit messages are automatically parsed to generate CHANGELOG.md using Release-Please. After a release PR is merged, Release-Please automatically creates the changelog and GitHub release.
 
 ## Best Practices
 
