@@ -4,28 +4,28 @@
   "private": true,
   "description": "Hypercut - long-form video in, short vertical clips out, computed entirely on one machine",
   "keywords": [
-    "video",
+    "ai",
     "clipping",
-    "remotion",
     "llm",
-    "ai"
+    "remotion",
+    "video"
   ],
   "license": "MIT",
-  "packageManager": "pnpm@12.25.1",
-  "engines": {
-    "node": ">=26.0.0"
+  "scripts": {
+    "lint": "oxlint .",
+    "format": "oxfmt .",
+    "commitlint": "npx commitlint --edit --config .commitlintrc.json",
+    "pre-commit": "oxfmt . --write && npx oxfmt . --check && oxlint . --fix && npx oxlint . --check && npx commitlint --edit --config .commitlintrc.json --from HEAD~1 --to HEAD"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "husky": "^9.1.7",
-    "oxlint": "^1.96.0",
-    "oxfmt": "^0.81.0"
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0"
   },
-  "scripts": {
-    "lint": "oxlint .",
-    "format": "oxfmt .",
-    "commitlint": "npx commitlint --edit",
-    "pre-commit": "oxfmt . && oxlint . && npx commitlint --edit"
-  }
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "packageManager": "pnpm@12.25.1"
 }
