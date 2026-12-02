@@ -26,7 +26,7 @@ See `proposal.md` - Why. Constraints that shape the approach:
 - Fair-share scheduling, quotas, or priorities beyond one render-over-analysis rule.
 - Exactly-once side effects for external systems; there are none.
 - Retrying a terminal failure.
-- Resumability *within* a step - a step either completed or it is retried from its start.
+- Resumability _within_ a step - a step either completed or it is retried from its start.
 
 ## Decisions
 
@@ -48,11 +48,11 @@ A `running` step also records the worker that owns it and the time it started. O
 
 ### D3. Three lanes with a combined cap
 
-| Lane | Capacity | Steps |
-|---|---|---|
-| GPU | 1 system-wide | `transcribe`, `score` |
-| CPU / IO | 2 | `probe`, `extract_features` |
-| Render | 1 | `render` |
+| Lane     | Capacity      | Steps                       |
+| -------- | ------------- | --------------------------- |
+| GPU      | 1 system-wide | `transcribe`, `score`       |
+| CPU / IO | 2             | `probe`, `extract_features` |
+| Render   | 1             | `render`                    |
 
 Render is not in the CPU lane because it must never be displaced by analysis, but it is CPU-heavy, so while a render step is active the CPU lane runs at one. That keeps total heavy concurrency at three and avoids the oversubscription that makes a four-core-box feel broken.
 
@@ -82,11 +82,11 @@ The step is marked cancelled only after the processes are confirmed gone, so the
 
 ### D7. Failure taxonomy
 
-| Class | Examples | Behaviour |
-|---|---|---|
-| Retryable | runtime crash, transient allocation failure, lock contention | retried up to the configured limit with backoff |
-| Terminal | unreadable input, unsupported codec, schema impossible to satisfy | no retry; job fails naming the input |
-| Isolated | a single clip's render fails | that clip fails; the job continues |
+| Class     | Examples                                                          | Behaviour                                       |
+| --------- | ----------------------------------------------------------------- | ----------------------------------------------- |
+| Retryable | runtime crash, transient allocation failure, lock contention      | retried up to the configured limit with backoff |
+| Terminal  | unreadable input, unsupported codec, schema impossible to satisfy | no retry; job fails naming the input            |
+| Isolated  | a single clip's render fails                                      | that clip fails; the job continues              |
 
 The isolated class exists because a job that produced four good clips should not be reported as failed because the fifth hit a corrupt frame.
 

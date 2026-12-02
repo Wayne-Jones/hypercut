@@ -24,38 +24,38 @@ upload → probe & remux → transcribe → extract features → detect → scor
 
 ## Product shape
 
-| | Decision |
-|---|---|
-| Content types | Podcast/talking-head, gaming, general - selected explicitly at upload, each with its own signal profile |
-| Output | 9:16 vertical, source frame rate clamped to 24-60 |
-| Ingest | Upload only; YouTube/Twitch URL ingest is a later phase |
-| Review | Human-in-the-loop previews before any render; rejections require a reason |
-| Quality measurement | Accept/reject labels, calibration buckets, probe-based recall estimates |
-| Users | One. Loopback-only. No auth surface. |
+|                     | Decision                                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------------------- |
+| Content types       | Podcast/talking-head, gaming, general - selected explicitly at upload, each with its own signal profile |
+| Output              | 9:16 vertical, source frame rate clamped to 24-60                                                       |
+| Ingest              | Upload only; YouTube/Twitch URL ingest is a later phase                                                 |
+| Review              | Human-in-the-loop previews before any render; rejections require a reason                               |
+| Quality measurement | Accept/reject labels, calibration buckets, probe-based recall estimates                                 |
+| Users               | One. Loopback-only. No auth surface.                                                                    |
 
 ## Hardware target
 
-| | |
-|---|---|
-| GPU | 8 GB VRAM NVIDIA - LLM and Whisper both resident (~6.1 GB), executed sequentially per job |
-| RAM | 16 GB minimum |
-| OS | Windows (developer machine is the deployment) |
-| Network | Loopback only; no network access at inference time |
+|         |                                                                                           |
+| ------- | ----------------------------------------------------------------------------------------- |
+| GPU     | 8 GB VRAM NVIDIA - LLM and Whisper both resident (~6.1 GB), executed sequentially per job |
+| RAM     | 16 GB minimum                                                                             |
+| OS      | Windows (developer machine is the deployment)                                             |
+| Network | Loopback only; no network access at inference time                                        |
 
 ## Stack
 
-| Layer | Choice |
-|---|---|
-| Runtime / language | Node 26, TypeScript 7, pnpm 12 |
-| API | Hono 4.13 + Zod 4 + pino, served by `@hono/node-server` |
-| Frontend | React 19, Vite 8, Tailwind 4.3, TanStack Query 5 |
-| LLM | Qwen3.5-4B `Q4_K_M` + `mmproj-F16` vision projector via `llama-server` (pinned Windows CUDA build) |
-| ASR | Whisper `small` `q8_0` via `whisper-cli` (pinned Windows CUDA build), built-in VAD |
-| Diarization | pyannote segmentation ONNX on CPU (podcast content) |
-| Computer vision | OpenCV 5 - face detection (YuNet), motion analysis |
-| Video | FFmpeg/ffprobe 7.1+ (system install), Remotion for final render and in-browser preview |
-| Storage | SQLite (bundled with Node) - jobs, transcript, decisions, events |
-| Test / lint | Vitest, Playwright, oxlint (type-aware), oxfmt |
+| Layer              | Choice                                                                                             |
+| ------------------ | -------------------------------------------------------------------------------------------------- |
+| Runtime / language | Node 26, TypeScript 7, pnpm 12                                                                     |
+| API                | Hono 4.13 + Zod 4 + pino, served by `@hono/node-server`                                            |
+| Frontend           | React 19, Vite 8, Tailwind 4.3, TanStack Query 5                                                   |
+| LLM                | Qwen3.5-4B `Q4_K_M` + `mmproj-F16` vision projector via `llama-server` (pinned Windows CUDA build) |
+| ASR                | Whisper `small` `q8_0` via `whisper-cli` (pinned Windows CUDA build), built-in VAD                 |
+| Diarization        | pyannote segmentation ONNX on CPU (podcast content)                                                |
+| Computer vision    | OpenCV 5 - face detection (YuNet), motion analysis                                                 |
+| Video              | FFmpeg/ffprobe 7.1+ (system install), Remotion for final render and in-browser preview             |
+| Storage            | SQLite (bundled with Node) - jobs, transcript, decisions, events                                   |
+| Test / lint        | Vitest, Playwright, oxlint (type-aware), oxfmt                                                     |
 
 ## External artifacts (pinned)
 
@@ -70,16 +70,16 @@ Every binary and model is pinned by revision and verified by checksum at provisi
 
 All planning lives in `openspec/changes/`. Each change contains a proposal, a behavior spec, a design, and a task list.
 
-| Change | Owns |
-|---|---|
+| Change                                                                  | Owns                                                                                                         |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | [`local-inference-runtime`](./openspec/changes/local-inference-runtime) | Model provisioning, VRAM ceiling, sequential GPU execution, schema-constrained output, measured runtime cost |
-| [`media-ingest`](./openspec/changes/media-ingest) | Admission limits, hashing, probing, seekable storage, retention, source abstraction |
-| [`transcription-reframe`](./openspec/changes/transcription-reframe) | Whole-video word-timestamped ASR, diarization, speaker-following crop timeline, captions |
-| [`job-orchestration`](./openspec/changes/job-orchestration) | Lanes and steps, crash-safe resume, streamed progress, cancellation, failure taxonomy |
-| [`candidate-detection`](./openspec/changes/candidate-detection) | Content profiles, window strategies, dedupe, bounded preview count, feature snapshots |
-| [`clip-scoring`](./openspec/changes/clip-scoring) | Hybrid LLM funnel, constrained output schema, score blending, rationale and hook text |
-| [`hype-eval-harness`](./openspec/changes/hype-eval-harness) | Review decisions, reject reasons, probe clips, calibration, offline replay |
-| [`local-runbook`](./openspec/changes/local-runbook) | One-command provisioning, boot preflight with named failures, version recording, data and log contracts |
+| [`media-ingest`](./openspec/changes/media-ingest)                       | Admission limits, hashing, probing, seekable storage, retention, source abstraction                          |
+| [`transcription-reframe`](./openspec/changes/transcription-reframe)     | Whole-video word-timestamped ASR, diarization, speaker-following crop timeline, captions                     |
+| [`job-orchestration`](./openspec/changes/job-orchestration)             | Lanes and steps, crash-safe resume, streamed progress, cancellation, failure taxonomy                        |
+| [`candidate-detection`](./openspec/changes/candidate-detection)         | Content profiles, window strategies, dedupe, bounded preview count, feature snapshots                        |
+| [`clip-scoring`](./openspec/changes/clip-scoring)                       | Hybrid LLM funnel, constrained output schema, score blending, rationale and hook text                        |
+| [`hype-eval-harness`](./openspec/changes/hype-eval-harness)             | Review decisions, reject reasons, probe clips, calibration, offline replay                                   |
+| [`local-runbook`](./openspec/changes/local-runbook)                     | One-command provisioning, boot preflight with named failures, version recording, data and log contracts      |
 
 Suggested implementation order: `local-inference-runtime` first (its measurements can invalidate downstream estimates), then `hype-eval-harness` and `job-orchestration` (the measurement loop and the execution backbone), then the pipeline capabilities in `media-ingest` → `transcription-reframe` → `candidate-detection` → `clip-scoring`.
 

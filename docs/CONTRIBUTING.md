@@ -70,6 +70,7 @@ BREAKING CHANGE: Existing /api/limit routes are now deprecated
 ### 4. After Merging
 
 After the release PR is merged to `main`, Release-Please will automatically:
+
 - Update the version in `package.json`
 - Create a git tag (e.g., `v1.1.0`)
 - Generate the changelog in `CHANGELOG.md`

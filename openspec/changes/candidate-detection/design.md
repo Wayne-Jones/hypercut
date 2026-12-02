@@ -39,7 +39,7 @@ A fixed grid misses the moment in a stream where the interesting thing lasts eig
 
 ### D3. Dedupe by overlap plus dominant feature
 
-Windows with intersection-over-union above the threshold sharing the same dominant feature merge: the union range becomes the candidate, the higher score wins. Order of operations matters - merge *before* the cap, so the cap counts distinct moments, not fragmented copies of one moment. Without this, a single laughter burst can consume three preview slots as near-identical cards.
+Windows with intersection-over-union above the threshold sharing the same dominant feature merge: the union range becomes the candidate, the higher score wins. Order of operations matters - merge _before_ the cap, so the cap counts distinct moments, not fragmented copies of one moment. Without this, a single laughter burst can consume three preview slots as near-identical cards.
 
 ### D4. The shortlist is detection's output boundary
 
