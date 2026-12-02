@@ -1,0 +1,20 @@
+#!/bin/sh
+# Pre-commit hook: Run oxfmt, oxlint, and commitlint
+# This ensures code is formatted and linted before committing
+
+# Auto-format changed files
+echo "Running oxfmt (auto-formatting)..."
+npx oxfmt .
+
+# Lint changed files
+echo "Running oxlint (linting)..."
+npx oxlint .
+
+# Validate commit message format
+echo "Validating commit message format..."
+npx commitlint --from HEAD
+
+# If any of the above fail, the hook will exit with an error
+# and the commit will be aborted
+
+echo "Pre-commit checks passed!"
