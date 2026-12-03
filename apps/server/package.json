@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc --build",
+    "dev": "node dist/index.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest"
   },
