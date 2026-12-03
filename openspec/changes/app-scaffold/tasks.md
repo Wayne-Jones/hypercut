@@ -13,9 +13,9 @@
 
 ## 3. Server vertical
 
-- [ ] 3.1 Initialize apps/server with hono, @hono/node-server, @hono/zod-openapi, and pino; implement the health endpoint bound to loopback returning the shared schema; verify it responds
-- [ ] 3.2 Add the typed configuration accessor with recorded defaults; verify unset variables return defaults and an invalid value fails naming the variable
-- [ ] 3.3 Add one unit test in apps/server; verify the gate runs it
+- [x] 3.1 Initialize apps/server with hono, @hono/node-server, @hono/zod-openapi, and pino; implement the health endpoint bound to loopback returning the shared schema; verify it responds
+- [x] 3.2 Add the typed configuration accessor with recorded defaults; verify unset variables return defaults and an invalid value fails naming the variable
+- [x] 3.3 Add one unit test in apps/server; verify the gate runs it
 
 ## 4. Web vertical
 
