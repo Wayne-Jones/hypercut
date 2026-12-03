@@ -2,14 +2,14 @@
 
 ## 1. Workspace foundation
 
-- [ ] 1.1 Create pnpm-workspace.yaml declaring the four workspaces and the lifecycle-script allow-list policy; verify install recognizes every workspace
-- [ ] 1.2 Add .npmrc with engine-strict and exact-version defaults; verify install under an unsupported runtime major fails naming the requirement
-- [ ] 1.3 Create the base tsconfig and per-workspace configs with project references; verify the root typecheck walks all workspaces and passes on stubs
+- [x] 1.1 Create pnpm-workspace.yaml declaring the four workspaces and the lifecycle-script allow-list policy; verify install recognizes every workspace
+- [x] 1.2 Add .npmrc with engine-strict and exact-version defaults; verify install under an unsupported runtime major fails naming the requirement
+- [x] 1.3 Create the base tsconfig and per-workspace configs with project references; verify the root typecheck walks all workspaces and passes on stubs
 
 ## 2. Shared package
 
-- [ ] 2.1 Initialize packages/shared with zod and the placeholder contracts (health response, marker payload); verify both applications import it and typecheck
-- [ ] 2.2 Prove contract enforcement by introducing a deliberate misuse in one consumer; verify the typecheck gate fails naming the file, then revert
+- [x] 2.1 Initialize packages/shared with zod and the placeholder contracts (health response, marker payload); verify both applications import it and typecheck
+- [x] 2.2 Prove contract enforcement by introducing a deliberate misuse in one consumer; verify the typecheck gate fails naming the file, then revert
 
 ## 3. Server vertical
 

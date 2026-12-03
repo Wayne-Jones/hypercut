@@ -5,6 +5,17 @@ node_modules/
 dist/
 build/
 coverage/
+tsconfig.tsbuildinfo
+
+# Runtime data directories
+data/
+*.data/
+
+# Model and binary caches
+*.model
+*.bin
+models/
+cache/
 
 # Git directories (keep .git but ignore its contents)
 .git/
