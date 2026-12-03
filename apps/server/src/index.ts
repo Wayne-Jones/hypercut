@@ -1,8 +1,23 @@
 import { serve } from "@hono/node-server";
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { DefaultConfig } from "@hypercut/shared";
+import { z } from "zod";
 
 const app = new OpenAPIHono();
+
+// Typed configuration accessor with recorded defaults
+const configSchema = z.object({
+  port: z.number().default(DefaultConfig.apiPort),
+  logLevel: z.string().default(DefaultConfig.logLevel),
+});
+
+const config = configSchema.safeParse({});
+
+if (!config.success) {
+  throw new Error(`Invalid configuration: ${config.error.issues[0].message}`);
+}
+
+const { port } = config.data;
 
 // Health endpoint bound to loopback
 app.get("/health", (c) => {
@@ -14,7 +29,6 @@ app.get("/health", (c) => {
 });
 
 // Serve on loopback
-const port = DefaultConfig.apiPort;
 serve({
   fetch: app.fetch,
   port,
