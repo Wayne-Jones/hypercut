@@ -19,9 +19,9 @@
 
 ## 4. Web vertical
 
-- [ ] 4.1 Initialize apps/web with vite, react, Tailwind (CSS-first), and TanStack Query; render a page importing the shared marker; verify it displays in the browser
-- [ ] 4.2 Enable the React Compiler through the Vite plugin with the exact oxc-transform-react pin; verify the page renders without compiler errors and that an out-of-range binding fails install
-- [ ] 4.3 Configure the dev proxy from the web dev server to the API; verify an API fetch from the page succeeds in dev
+- [x] 4.1 Initialize apps/web with vite, react, Tailwind (CSS-first), and TanStack Query; render a page importing the shared marker; verify it displays in the browser
+- [x] 4.2 Enable the React Compiler through the Vite plugin with the exact oxc-transform-react pin; verify the page renders without compiler errors and that an out-of-range binding fails install
+- [x] 4.3 Configure the dev proxy from the web dev server to the API; verify an API fetch from the page succeeds in dev
 
 ## 5. Composition package
 
