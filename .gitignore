@@ -26,6 +26,18 @@ cache/
 
 # Environment files
 .env*
+
+# Workspace-specific node_modules (pnpm workspaces)
+apps/*/node_modules/
+packages/*/node_modules/
+
+# Playwright cache and downloads
+playwright-report/
+tests/playwright-report/
+**/.cache/playwright/
+**/node_modules/.cache/
+
+# VS Code and IDE files
 .vscode/*
 .idea/
 *.swp
