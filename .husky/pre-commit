@@ -3,11 +3,18 @@
 
 # Auto-format changed files (auto-fix)
 echo "Running oxfmt (auto-formatting)..."
-npx oxfmt . --write || { echo "Format fix failed! Aborting commit."; exit 1; }
+npx oxfmt . --write
+oxfmt_exit=$?
+if [ $oxfmt_exit -ne 0 ] && ! echo "$oxfmt_exit" | grep -q "no files"; then
+    echo "Format fix failed! Aborting commit.";
+    exit 1;
+fi
 
 # Lint changed files - check for errors in output
 echo "Running oxlint (linting)..."
-if npx oxlint . --fix 2>&1 | grep -qE "(error|Error|warning|Warning)"; then
+npx oxlint . --fix
+oxlint_exit=$?
+if [ $oxlint_exit -ne 0 ]; then
     echo "Lint fix failed! Aborting commit.";
     exit 1;
 fi
