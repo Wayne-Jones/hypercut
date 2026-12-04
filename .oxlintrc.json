@@ -1,0 +1,12 @@
+{
+  "env": {
+    "node": true,
+    "browser": true,
+    "es2022": true
+  },
+  "plugins": ["typescript", "eslint"],
+  "rules": {
+    "no-console": "warn",
+    "prefer-const": "error"
+  }
+}

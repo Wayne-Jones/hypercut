@@ -5,6 +5,17 @@ node_modules/
 dist/
 build/
 coverage/
+tsconfig.tsbuildinfo
+
+# Runtime data directories
+data/
+*.data/
+
+# Model and binary caches
+*.model
+*.bin
+models/
+cache/
 
 # Git directories (keep .git but ignore its contents)
 .git/
@@ -15,6 +26,21 @@ coverage/
 
 # Environment files
 .env*
+
+# Workspace-specific node_modules (pnpm workspaces)
+apps/*/node_modules/
+packages/*/node_modules/
+
+# Playwright cache and downloads
+playwright-report/
+tests/playwright-report/
+**/.cache/playwright/
+**/node_modules/.cache/
+
+# Playwright test results
+test-results/
+
+# VS Code and IDE files
 .vscode/*
 .idea/
 *.swp

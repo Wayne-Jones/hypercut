@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": false,
+    "isolatedModules": true,
+    "skipDefaultLibCheck": true,
+    "lib": ["ES2022", "DOM"],
+    "types": ["@types/node"],
+    "noEmit": true,
+    "composite": false,
+    "incremental": false
+  },
+  "exclude": ["node_modules"],
+  "include": ["src/**/*", "playwright.config.ts", "tests/**/*"]
+}
