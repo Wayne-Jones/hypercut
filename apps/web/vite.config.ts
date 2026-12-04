@@ -14,6 +14,7 @@ export default defineConfig({
   // Dev proxy: proxy API calls from web dev server to the Hono server
   // Running on 127.0.0.1:8787 per DefaultConfig.apiPort
   server: {
+    host: "127.0.0.1",
     proxy: {
       "/api": {
         target: "http://127.0.0.1:8787",
