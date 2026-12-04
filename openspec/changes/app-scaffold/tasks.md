@@ -38,8 +38,8 @@
 
 ## 8. Repository baseline
 
-- [ ] 8.1 Add .gitignore covering dependencies, build outputs, runtime data, model and binary caches, and .env; verify version control stays clean after install, gates, and the smoke test
-- [ ] 8.2 Create the initial commit containing source, configuration, and the spec set; verify the commit exists and the tree is clean
+- [x] 8.1 Add .gitignore covering dependencies, build outputs, runtime data, model and binary caches, and .env; verify version control stays clean after install, gates, and the smoke test
+- [x] 8.2 Create the initial commit containing source, configuration, and the spec set; verify the commit exists and the tree is clean
 
 ## Workflow follow-up
 
