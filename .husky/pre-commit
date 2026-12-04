@@ -1,6 +1,16 @@
 #!/bin/sh
 # Pre-commit hook: Auto-fix formatting and linting (commit-msg handles message validation)
 
+# Helper to stage any files modified by the previous command
+stage_modified_files() {
+    changed_files=$(git diff --name-only)
+    if [ -n "$changed_files" ]; then
+        echo "Staging modified files:"
+        echo "$changed_files" | sed 's/^/  /'
+        echo "$changed_files" | xargs git add
+    fi
+}
+
 # Auto-format changed files (auto-fix)
 echo "Running oxfmt (auto-formatting)..."
 npx oxfmt . --write
@@ -9,6 +19,7 @@ if [ $oxfmt_exit -ne 0 ] && ! echo "$oxfmt_exit" | grep -q "no files"; then
     echo "Format fix failed! Aborting commit.";
     exit 1;
 fi
+stage_modified_files
 
 # Lint changed files - check for errors in output
 echo "Running oxlint (linting)..."
@@ -18,5 +29,6 @@ if [ $oxlint_exit -ne 0 ]; then
     echo "Lint fix failed! Aborting commit.";
     exit 1;
 fi
+stage_modified_files
 
 echo "Pre-commit checks passed!"
