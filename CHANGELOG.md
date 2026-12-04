@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.1](https://github.com/Wayne-Jones/hypercut/compare/v0.1.0...v0.1.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **readme:** dummy patch update ([df2faca](https://github.com/Wayne-Jones/hypercut/commit/df2faca53af96ee6ee012ab77b684a0931cda6d6))
+* **readme:** dummy patch update to trigger release-please ([fcaed08](https://github.com/Wayne-Jones/hypercut/commit/fcaed08105d0c2dda658f7d3f7b9c5ecdc010ada))
+
 ## 0.1.0 (2026-12-04)
 
 ### Features
