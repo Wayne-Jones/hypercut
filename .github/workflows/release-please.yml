@@ -22,3 +22,4 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           # This is the built-in strategy for Node.js repositories
           release-type: node
+          release-as: "0.1.0"
