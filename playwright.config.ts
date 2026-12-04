@@ -1,36 +1,37 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const reuseLocalServer = !process.env.CI;
+
 export default defineConfig({
   testDir: "./tests",
-  fullyParallel: true,
-  timeout: 30 * 1000,
-  expect: {
-    timesOutBetween: 500,
-    toMatchSnapshot: { timeout: 2000 },
-  },
-  forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
-  reporter: "list",
   use: {
-    trace: "on-first-failure",
-    timeout: 30 * 1000,
+    baseURL: "http://localhost:5173",
+    trace: "on-first-retry",
   },
-
   projects: [
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
     },
   ],
-
-  webServer: {
-    command: "pnpm -r --filter=@hypercut/server run dev & pnpm -r --filter=@hypercut/web run dev",
-    url: "http://localhost:3000",
-    reuseExistingServer: !process.env.CI,
-    timeout: 60 * 1000,
-  },
-
-  // Test configuration for Windows compatibility
-  setupFiles: ["./tests/setup.ts"],
+  webServer: [
+    {
+      name: "API",
+      command: "pnpm --filter @hypercut/server run build && node apps/server/dist/index.js",
+      url: "http://127.0.0.1:8787/health",
+      timeout: 60000,
+      reuseExistingServer: reuseLocalServer,
+      stdout: "ignore",
+      stderr: "pipe",
+    },
+    {
+      name: "Web",
+      command: "pnpm --filter web run dev",
+      url: "http://127.0.0.1:5173",
+      timeout: 60000,
+      reuseExistingServer: reuseLocalServer,
+      stdout: "ignore",
+      stderr: "pipe",
+    },
+  ],
 });
