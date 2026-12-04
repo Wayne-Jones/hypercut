@@ -2,6 +2,8 @@
 
 Local-first automatic clipping: upload a long video, get short vertical clips with captions - computed entirely on one Windows machine with one 8 GB GPU. No cloud, no accounts, no data leaving the machine.
 
+<!-- dummy patch update -->
+
 ## Status
 
 **Specification phase.** No application code exists yet. The repository currently holds the OpenSpec change set under [`openspec/`](./openspec) - eight changes that define the whole system as requirements, scenarios, and design decisions. When implementation starts, it follows those specs; this README is the map, not the contract.
