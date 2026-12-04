@@ -29,8 +29,8 @@
 
 ## 6. Quality gates
 
-- [ ] 6.1 Wire the root gate command running format check, type-aware lint, typecheck, and unit tests across all workspaces; verify all four pass on the scaffold tree
-- [ ] 6.2 Prove failure visibility by adding a formatting violation, a lint violation, and a type error one at a time; verify each gate fails naming the file, then revert
+- [x] 6.1 Wire the root gate command running format check, type-aware lint, typecheck, and unit tests across all workspaces; verify all four pass on the scaffold tree
+- [x] 6.2 Prove failure visibility by adding a formatting violation, a lint violation, and a type error one at a time; verify each gate fails naming the file, then revert
 
 ## 7. Smoke test
 
