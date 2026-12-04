@@ -25,7 +25,7 @@
 
 ## 5. Composition package
 
-- [ ] 5.1 Initialize packages/composition dependency-free with a marker component; verify apps/web imports and renders it
+- [x] 5.1 Initialize packages/composition dependency-free with a marker component; verify apps/web imports and renders it
 
 ## 6. Quality gates
 
