@@ -34,7 +34,7 @@
 
 ## 7. Smoke test
 
-- [ ] 7.1 Configure Playwright at the root to boot the server and web pair; add a smoke test that reaches health through the dev proxy and asserts the shared schema shape; verify it passes
+- [x] 7.1 Configure Playwright at the root to boot the server and web pair; add a smoke test that reaches health through the dev proxy and asserts the shared schema shape; verify it passes
 
 ## 8. Repository baseline
 
