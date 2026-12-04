@@ -18,5 +18,5 @@
     "incremental": false
   },
   "exclude": ["node_modules"],
-  "include": ["src/**/*"]
+  "include": ["src/**/*", "playwright.config.ts", "tests/**/*"]
 }
